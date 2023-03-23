@@ -1,1 +1,13 @@
-Welcome to the elasticsearch-in-action wiki!
+## Welcome to the elasticsearch-in-action wiki!
+Wiki pages for my upcoming book [Elasticsearch in Action (second edition)](https://www.manning.com/books/elasticsearch-in-action-second-edition?utm_source=mkonda&utm_medium=affiliate&utm_campaign=book_konda_elasticsearch_7_23_21&a_aid=mkonda&a_bid=edbc50d4)
+
+This is a wiki page documentation for the source code accompanied with the Elasticsearch in Action (second edition) book. The document is being updated constantly as I write the chapters.
+
+Here's the TOC
+
+1. Overview
+2. [Getting Started](https://github.com/madhusudhankonda/elasticsearch-in-action/wiki/Ch-2:-Getting-Started)
+2. [Architecture](https://github.com/madhusudhankonda/elasticsearch-in-action/wiki/Ch-3:-Architecture)
+4. [Mapping](https://github.com/madhusudhankonda/elasticsearch-in-action/wiki/Ch-4.-Mapping)
+5. [Working with Documents](https://github.com/madhusudhankonda/elasticsearch-in-action/wiki/Ch-5.-Document-Operations)
+6. [Indexing Operations](https://github.com/madhusudhankonda/elasticsearch-in-action/wiki/Ch-6-Indexing-Operations)
