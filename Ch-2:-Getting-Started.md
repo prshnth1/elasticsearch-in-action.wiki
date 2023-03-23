@@ -146,6 +146,7 @@ This should return the document that we've had indexed earlier:
 }
 ```
 To fetch only the source and ignoring the metadata, issue the command: 
+
 ```GET books/_source/1```
 
 ### Fetching multiple documents
