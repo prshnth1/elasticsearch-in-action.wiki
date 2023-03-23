@@ -162,6 +162,64 @@ GET books/_search
 }
 ```
 This will return all three documents if available.
+
+### Fetching multiple documents without source document.
+
+Request 
+```
+GET books/_search
+{
+  "query": {
+    "ids": {
+      "values": [1,2,3]
+    }
+  },
+  "_source": false
+}
+```
+
+Response:
+```
+{
+  "took" : 6,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 3,
+      "relation" : "eq"
+    },
+    "max_score" : 1.0,
+    "hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "1",
+        "_score" : 1.0
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "2",
+        "_score" : 1.0
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "3",
+        "_score" : 1.0
+      }
+    ]
+  }
+}
+```
+
+
 ### Retrieving all documents 
 We can fetch all documents in one go from the books index using a generic _search: 
 ```
