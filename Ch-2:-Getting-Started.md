@@ -353,7 +353,7 @@ It would return one book written by Joshua:
     ]
 ```
 
-It will give the same response for these records
+### It will give the same response for these records
 
 ```
 "author":"JoShUa"
@@ -361,7 +361,7 @@ It will give the same response for these records
 "author":"Bloch"
 ```
 
-query will fail for searching "josh"
+### query will fail for searching "josh"
 ```
 "author":"josh"
 ```
@@ -379,6 +379,8 @@ GET books/_search
 }
 
 ```
+### Searching for non existing author
+
 We do not have an author with the name Joshua Schildt but it will still pull out these two records. When you run this query you'll get two books, one by Joshua Bloch and another one by Herbert Schildt. However, this is not correct. We want books written by “Joshua Schildt”, don't it? By default the engine is implicitly adding an OR operator when creating a search query with multiple words: so it would become books authored by “Joshua” OR “Schildt
 
 ```
@@ -451,6 +453,46 @@ Response
 
 ```
 
+###  The correct way for it is:
+
+```
+GET books/_search
+{
+  "query": {
+    "match": {
+      "author": {
+        "query": "Joshua Schildt ",
+        "operator": "and"
+      }
+    }
+  }
+}
+
+```
+
+Response
+
+```
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 0,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [ ]
+  }
+}
+
+```
 ## Search with an Exact Title
 
 ```
