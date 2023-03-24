@@ -310,6 +310,18 @@ GET books/_search
 ```
 This will return all the documents available in the `books` index. This is equivalent to a `match_all` search query.
 
+MatchAll query
+
+```
+GET books/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+```
+
+
 ## Search a Book Written By a Specific Author
 Develop a `match` query to fetch book(s) written by Joshua:
 
@@ -340,6 +352,105 @@ It would return one book written by Joshua:
       }
     ]
 ```
+
+It will give the same response for these records
+
+```
+"author":"JoShUa"
+"author":"joshua" (or "JOSHUA")
+"author":"Bloch"
+```
+
+query will fail for searching "josh"
+```
+"author":"josh"
+```
+
+To return such regex typed queries we use prefix query. You can change the match query to prefix query as shown below to fetch a shortened name:
+
+```
+GET books/_search
+{
+  "query": {
+    "prefix": {
+      "author": "josh"
+    }
+  }
+}
+
+```
+We do not have an author with the name Joshua Schildt but it will still pull out these two records. When you run this query you'll get two books, one by Joshua Bloch and another one by Herbert Schildt. However, this is not correct. We want books written by “Joshua Schildt”, don't it? By default the engine is implicitly adding an OR operator when creating a search query with multiple words: so it would become books authored by “Joshua” OR “Schildt
+
+```
+GET books/_search
+{
+  "query": {
+    "match": {
+      "author": "Joshua Schildt"
+    }
+  }
+}
+```
+Response
+```
+{
+  "took" : 5,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 2,
+      "relation" : "eq"
+    },
+    "max_score" : 1.0417082,
+    "hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "1",
+        "_score" : 1.0417082,
+        "_source" : {
+          "title" : "Effective Java",
+          "author" : "Joshua Bloch",
+          "release_date" : "2001-06-01",
+          "amazon_rating" : 4.7,
+          "best_seller" : true,
+          "prices" : {
+            "usd" : 9.95,
+            "gbp" : 7.95,
+            "eur" : 8.95
+          }
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "3",
+        "_score" : 1.0417082,
+        "_source" : {
+          "title" : "Java: A Beginner’s Guide",
+          "author" : "Herbert Schildt",
+          "release_date" : "2018-11-20",
+          "amazon_rating" : 4.2,
+          "best_seller" : true,
+          "prices" : {
+            "usd" : 19.99,
+            "gbp" : 19.99,
+            "eur" : 19.99
+          }
+        }
+      }
+    ]
+  }
+}
+
+```
+
 ## Search with an Exact Title
 
 ```
