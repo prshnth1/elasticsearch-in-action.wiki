@@ -99,6 +99,89 @@ PUT books/_doc/3
   }
 }
 ```
+## Edge Cases 1
+
+Elastic Search derives the schema from the first document that it indexes. Here we have given the usd value as 100 which is of integer type it does not throw any exception. As the schema type is float.
+
+Request
+```
+PUT books/_doc/100
+{
+  "title":"Effective Java",
+  "author":"Joshua Bloch",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":100,
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+```
+
+Response
+```
+{
+  "_index" : "books",
+  "_type" : "_doc",
+  "_id" : "100",
+  "_version" : 2,
+  "result" : "updated",
+  "_shards" : {
+    "total" : 2,
+    "successful" : 1,
+    "failed" : 0
+  },
+  "_seq_no" : 4,
+  "_primary_term" : 1
+}
+
+```
+## Edge Cases 2
+
+Elastic Search derives the schema from the first document that it indexes. Here we have given the usd value as "One hundred" which is of string type it throws mapper_parsing_exception. As the schema type is float.
+
+Request
+```
+PUT books/_doc/101
+{
+  "title":"Effective Java",
+  "author":"Joshua Bloch",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":"One hundred",
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+```
+
+Response
+```
+{
+  "error" : {
+    "root_cause" : [
+      {
+        "type" : "mapper_parsing_exception",
+        "reason" : "failed to parse field [prices.usd] of type [float] in document with id '101'. Preview of field's value: 'One hundred'"
+      }
+    ],
+    "type" : "mapper_parsing_exception",
+    "reason" : "failed to parse field [prices.usd] of type [float] in document with id '101'. Preview of field's value: 'One hundred'",
+    "caused_by" : {
+      "type" : "number_format_exception",
+      "reason" : "For input string: \"One hundred\""
+    }
+  },
+  "status" : 400
+}
+
+
+```
+
 ## Counting all documents
 Using the `_count` API to retrieve the number of documents available in the `books` index:
 ```
