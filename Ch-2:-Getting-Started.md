@@ -654,9 +654,9 @@ GET books/_search
     "includes": "title"
   },
   "query": {
-    "multi_match": {
-      "query": "Java",
-      "fields": ["title","synopsis"]
+    "multi_match": { #A Multi match query that searches across multiple fields
+      "query": "Java", #B The search words
+      "fields": ["title","synopsis"] #C Searching across two fields
     }
   }
 }
@@ -687,6 +687,18 @@ The results will be something like this:
 }
 ```
 ## Boosting Queries
+
+### Understanding score
+
+The _score is a positive floating point number indicating how relevant the resultant document is to
+the query. The first document returned had the highest score, while the last one scored the least. This is the relevancy score, a
+score that indicates how well the documents matched the query. The higher the score, the greater the match. Elasticsearch
+has an algorithm called Okapi Best Match 25 (BM25), which is an enhanced Term Frequency/Inverse Document Frequency
+similarity algorithm that calculates the relevancy scores for each of the results and sorts them in that order when presenting
+those to the client. As an exercise, I encourage you to execute various queries on the books dataset we have so you can play
+around with the query and _score.
+
+
 ```
 GET books/_search
 {
