@@ -921,7 +921,7 @@ GET books/_search
 ```
  return results where the phrase is present with or without additional words
 
-'''
+```
 {
   "took" : 2,
   "timed_out" : false,
@@ -969,8 +969,7 @@ GET books/_search
   }
 }
 
-
-'''
+```
 
 
 on the other hand match_phrase_prefix will return documents where the last term of the phrase is a prefix of a word in the title
@@ -1049,7 +1048,7 @@ response
 
 ```
 
-###Note:
+#### Note:
 
 Keep in mind that match_phrase_prefix queries can be resource-intensive, especially for large datasets, as it needs to match against all terms starting with the specified prefix. Use it with caution and consider alternatives like using a query-time search analyzer or the edge_ngram token filter for more efficient prefix searches.
 
