@@ -690,14 +690,13 @@ The results will be something like this:
 
 ### Understanding score
 
-The _score is a positive floating point number indicating how relevant the resultant document is to
-the query. The first document returned had the highest score, while the last one scored the least. This is the relevancy score, a
-score that indicates how well the documents matched the query. The higher the score, the greater the match. Elasticsearch
-has an algorithm called Okapi Best Match 25 (BM25), which is an enhanced Term Frequency/Inverse Document Frequency
-similarity algorithm that calculates the relevancy scores for each of the results and sorts them in that order when presenting
-those to the client. As an exercise, I encourage you to execute various queries on the books dataset we have so you can play
-around with the query and _score.
+The _score is a positive floating point number indicating how relevant the resultant document is to the query. The first document returned had the highest score, while the last one scored the least. This is the relevancy score, a score that indicates how well the documents matched the query. The higher the score, the greater the match. Elasticsearch has an algorithm called Okapi Best Match 25 (BM25), which is an enhanced Term Frequency/Inverse Document Frequency similarity algorithm that calculates the relevancy scores for each of the results and sorts them in that order when presenting those to the client. As an exercise, I encourage you to execute various queries on the books dataset we have so you can play around with the query and _score.
 
+### Boosting the result
+
+To bump up or boost priority for certain fields in our queries by providing the
+boost factor next to the field. That is, if we need bump up title’s field by factor three, we set the
+boost on the field as title^3 (field followed by caret symbol and a boost factor).
 
 ```
 GET books/_search
@@ -707,8 +706,8 @@ GET books/_search
   },
   "query": {
     "multi_match": {
-      "query": "Java",
-      "fields": ["title^3","synopsis"]
+      "query": "Java", #A We are searching through multiple fields
+      "fields": ["title^3","synopsis"]#B Caret followed by the boost number
     }
   }
 }
@@ -746,7 +745,7 @@ Searching for books with an exact phrase
 GET books/_search
 {
   "query": {
-    "match_phrase": {
+    "match_phrase": { #A The match_phrase query expects a sequence of words
       "synopsis": "must-have book for every Java programmer"#B Our phrase
     }
   }
