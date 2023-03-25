@@ -794,7 +794,7 @@ This query will return:
 The matches highlighted with a html markup tag (em) indicating the words are emphasised
 ## Phrases with missing words
 
-At times, we may have a word or two missing in a phrase. We can use a match_phrase query with slop parameter to fix this. The following query was missing a "for" word in the phrase:
+At times, we may have a word or two missing in a phrase. We can use a match_phrase query with slop parameter to fix this. Slop indicates the number of missing word. The following query was missing a "for" word in the phrase:
 ```
 GET books/_search
 {
@@ -832,6 +832,228 @@ GET books/_search
 }
 ```
 This query will search for all books that have a title like `Java concurrency`, `Java collections`, `Java computing` and so on.
+
+
+### Difference between match_phrase and match_phrase_prefix
+
+Let us create these three records:
+
+```
+PUT books/_doc/100
+{
+  "title":"Effective JavaScript",
+  "author":"Joshua Bloch Adam",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":100,
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+
+
+
+
+
+
+PUT books/_doc/101
+{
+  "title":"Effective Java Programming",
+  "author":"Joshua Bloch Adam",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":100,
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+
+
+
+
+
+PUT books/_doc/102
+{
+  "title":"Java Effective Techniques",
+  "author":"Joshua Bloch Adam",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":100,
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+
+
+PUT books/_doc/103
+{
+  "title":"Effective Java Development",
+  "author":"Joshua Bloch Adam",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":100,
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+```
+If we are to use match_phrase
+
+```
+GET books/_search
+{
+  "query": {
+    "match_phrase": {
+      "title": "Effective Java"
+    }
+  },
+  "_source": "title"
+}
+
+```
+ return results where the phrase is present with or without additional words
+
+'''
+{
+  "took" : 2,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 3,
+      "relation" : "eq"
+    },
+    "max_score" : 1.6025504,
+    "hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "2",
+        "_score" : 1.6025504,
+        "_source" : {
+          "title" : "Effective Java"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "101",
+        "_score" : 1.4221025,
+        "_source" : {
+          "title" : "Effective Java Programming"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "103",
+        "_score" : 1.4221025,
+        "_source" : {
+          "title" : "Effective Java Development"
+        }
+      }
+    ]
+  }
+}
+
+
+'''
+
+
+on the other hand match_phrase_prefix will return documents where the last term of the phrase is a prefix of a word in the title
+
+request
+```
+GET books/_search
+{
+  "query": {
+    "match_phrase_prefix": {
+      "title": "Effective Java"
+    }
+  },
+  "_source": "title"
+}
+
+```
+response
+
+```
+{
+  "took" : 3,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 4,
+      "relation" : "eq"
+    },
+    "max_score" : 4.5103464,
+    "hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "2",
+        "_score" : 4.5103464,
+        "_source" : {
+          "title" : "Effective Java"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "100",
+        "_score" : 4.5103464,
+        "_source" : {
+          "title" : "Effective JavaScript"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "101",
+        "_score" : 4.0024796,
+        "_source" : {
+          "title" : "Effective Java Programming"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "103",
+        "_score" : 4.0024796,
+        "_source" : {
+          "title" : "Effective Java Development"
+        }
+      }
+    ]
+  }
+}
+
+```
+
+###Note:
+
+Keep in mind that match_phrase_prefix queries can be resource-intensive, especially for large datasets, as it needs to match against all terms starting with the specified prefix. Use it with caution and consider alternatives like using a query-time search analyzer or the edge_ngram token filter for more efficient prefix searches.
+
+
 
 ## Fuzzy query
 The fuzzy query forgives users' spelling mistakes. The following query returns Java related books in spite of the user incorrectly specifying the search word as 'kava':
