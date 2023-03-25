@@ -497,7 +497,9 @@ Response
 ```
 
 
-###  TestCase consider we have another record with the name Joshua Block Adam, effectively we have two records one with Joshua Block and another with Joshua Block Adam, the query for creating the record is 
+###  TestCase 
+
+Consider we have another record with the name Joshua Block Adam, effectively we have two records one with Joshua Block and another with Joshua Block Adam, the query for creating the record is 
 
 ```
 PUT books/_doc/100
