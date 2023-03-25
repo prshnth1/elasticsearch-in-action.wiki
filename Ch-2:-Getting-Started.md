@@ -613,7 +613,12 @@ GET books/_search
 You'd expect one book returned to you, with an exact title "Effective Java"
 
 ## Indexing Multiple Documents using _bulk API
-Execute the following script in Kiabana window (the data is also present in the [code/datasets/books-kibana-dataset.txt](https://github.com/madhusudhankonda/elasticsearch-in-action/blob/main/datasets/books-kibana-dataset.txt)
+Execute the following script in Kiabana window (the data is also present in the [code/datasets/books-kibana-dataset.txt](https://github.com/madhusudhankonda/elasticsearch-in-action/blob/main/datasets/books-kibana-dataset.txt).
+
+*  The first line is the metadata about the record, which includes the operation
+ (index, delete, update) we are about to execute (index in this case), the
+ document ID, and the index where it’s going to go,
+* The second line is the actual document itself.
 
 ```
 POST _bulk
