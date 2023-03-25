@@ -453,6 +453,8 @@ Response
 
 ```
 
+In the above response we can observe that the score is the same for both the records.
+
 ###  The correct way for it is:
 
 ```
@@ -493,6 +495,106 @@ Response
 }
 
 ```
+
+
+###  TestCase consider we have another record with the name Joshua Block Adam, effectively we have two records one with Joshua Block and another with Joshua Block Adam, the query for creating the record is 
+
+```
+PUT books/_doc/100
+{
+  "title":"Effective Java",
+  "author":"Joshua Bloch Adam",
+  "release_date":"2001-06-01",
+  "amazon_rating":4.7,
+  "best_seller":true,
+  "prices": {
+    "usd":100,
+    "gbp":7.95,
+    "eur":8.95
+  }
+}
+
+```
+when we search for Joshua Block, using the below query:
+
+```
+GET books/_search
+{
+  "query": {
+    "match": {
+      "author": {
+        "query": "Joshua Bloch ",
+        "operator": "and"
+      }
+    }
+  }
+}
+
+```
+
+Response:
+
+```
+
+{
+  "took" : 3,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 2,
+      "relation" : "eq"
+    },
+    "max_score" : 1.5098253,
+    "hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "1",
+        "_score" : 1.5098253,
+        "_source" : {
+          "title" : "Effective Java",
+          "author" : "Joshua Bloch",
+          "release_date" : "2001-06-01",
+          "amazon_rating" : 4.7,
+          "best_seller" : true,
+          "prices" : {
+            "usd" : 9.95,
+            "gbp" : 7.95,
+            "eur" : 8.95
+          }
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "100",
+        "_score" : 1.2814486,
+        "_source" : {
+          "title" : "Effective Java",
+          "author" : "Joshua Bloch Adam",
+          "release_date" : "2001-06-01",
+          "amazon_rating" : 4.7,
+          "best_seller" : true,
+          "prices" : {
+            "usd" : 100,
+            "gbp" : 7.95,
+            "eur" : 8.95
+          }
+        }
+      }
+    ]
+  }
+}
+
+```
+You can see that there are two records with different scores the one with exact match (_Joshua Bloch_) is having higher value. 
+
 ## Search with an Exact Title
 
 ```
