@@ -813,6 +813,8 @@ GET books/_search
 
 Spelling mistakes cannot be handled by slop.
 
+
+Request: Here the spelling mistake is most instead of must
 ```
 GET books/_search
 {
@@ -825,6 +827,29 @@ GET books/_search
     }
   }
 }
+```
+
+Response
+```
+{
+  "took" : 2,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 0,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [ ]
+  }
+}
+
 ```
 
 ## Index adhoc documents
