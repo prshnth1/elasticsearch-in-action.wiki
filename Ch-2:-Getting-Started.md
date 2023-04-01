@@ -810,6 +810,23 @@ GET books/_search
   }
 }
 ```
+
+Spelling mistakes cannot be handled by slop.
+
+```
+GET books/_search
+{
+  "query": {
+    "match_phrase": {
+      "synopsis": {
+        "query": "most-have book for every Java programmer",
+        "slop": 1
+      }
+    }
+  }
+}
+```
+
 ## Index adhoc documents
 ```
 PUT books/_doc/99
@@ -1055,7 +1072,7 @@ response
 Keep in mind that match_phrase_prefix queries can be resource-intensive, especially for large datasets, as it needs to match against all terms starting with the specified prefix. Use it with caution and consider alternatives like using a query-time search analyzer or the edge_ngram token filter for more efficient prefix searches.
 
 
-
+##Start from here
 ## Fuzzy query
 The fuzzy query forgives users' spelling mistakes. The following query returns Java related books in spite of the user incorrectly specifying the search word as 'kava':
 
