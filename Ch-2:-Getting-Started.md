@@ -1135,12 +1135,6 @@ When we index the document for the first time, as we did not create the index up
 
 The set of queries that are performed on structured text are called term-level queries. They produce a binary output: fetch the result if the query matches with the criteria. They will not consider how well the documents match (relevant) instead they concentrate on whether the query has a match or not. As relevancy is not considered, the term level queries do not produce a relevancy score.
 
-
-
-
-
-## Start from here
-
 A `term` query is used to fetch exact matches for a value provided in the search criteria. 
 
 Fetching third edition books
@@ -1172,6 +1166,7 @@ This query returns all third edition books (we only have one book - Effective Ja
 If you look carefully at the result, as I mentioned earlier already, the score is given as 1.0 by default because the term level queries are not concerned with relevancy.
 
 Fetching 6th edition of the book
+
 ```
 GET books/_search
 {
@@ -1210,12 +1205,19 @@ Response:
 
 ```
 
-
 ## Range queries
+
+A range query fetches results that match a range: for example, fetch the flights between 1 a.m. to 1 p.m. or find the list of teenagers (aged between 14 and 19), and so on. The range query can be applied to dates, numericals, and other attributes, making it a powerful companion when searching for range data.
+Here, going with our book examples, we can use a range query to fetch all the books with an amazon_rating greater than 4.5 and less than 5 stars.
+
 A `range` query to fetch books that rate between 4.5 and 5 stars
 ```
 GET books/_search
 {
+  "_source": [
+    "title",
+    "amazon_rating"
+  ],
   "query": {
     "range": {
       "amazon_rating": {
@@ -1226,7 +1228,66 @@ GET books/_search
   }
 }
 ```
+
+Output:
+
+```
+{
+  "took" : 2,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 3,
+      "relation" : "eq"
+    },
+    "max_score" : 1.0,
+    "hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "1",
+        "_score" : 1.0,
+        "_source" : {
+          "amazon_rating" : 4.6,
+          "title" : "Core Java Volume I – Fundamentals"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "2",
+        "_score" : 1.0,
+        "_source" : {
+          "amazon_rating" : 4.7,
+          "title" : "Effective Java"
+        }
+      },
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "10",
+        "_score" : 1.0,
+        "_source" : {
+          "amazon_rating" : 4.5,
+          "title" : "Head First Design Patterns"
+        }
+      }
+    ]
+  }
+}
+
+
+```
 The above range query should fetch three books
+
+
+## Start from here
 
 # Compound queries
 ## A `bool` query
