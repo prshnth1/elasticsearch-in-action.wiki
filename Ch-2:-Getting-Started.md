@@ -1139,7 +1139,8 @@ The set of queries that are performed on structured text are called term-level q
 
 
 
-##Start from here
+## Start from here
+
 A `term` query is used to fetch exact matches for a value provided in the search criteria. 
 
 Fetching third edition books
@@ -1168,6 +1169,47 @@ This query returns all third edition books (we only have one book - Effective Ja
   }
 }]
 ```
+If you look carefully at the result, as I mentioned earlier already, the score is given as 1.0 by default because the term level queries are not concerned with relevancy.
+
+Fetching 6th edition of the book
+```
+GET books/_search
+{
+  "_source": ["title","edition"], 
+  "query": {
+    "term": { 
+      "edition": { 
+        "value": 6
+      }
+    }
+  }
+}
+
+```
+Response:
+
+```
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 0,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [ ]
+  }
+}
+
+```
+
 
 ## Range queries
 A `range` query to fetch books that rate between 4.5 and 5 stars
