@@ -1097,9 +1097,9 @@ response
 Keep in mind that match_phrase_prefix queries can be resource-intensive, especially for large datasets, as it needs to match against all terms starting with the specified prefix. Use it with caution and consider alternatives like using a query-time search analyzer or the edge_ngram token filter for more efficient prefix searches.
 
 
-##Start from here
 ## Fuzzy query
-The fuzzy query forgives users' spelling mistakes. The following query returns Java related books in spite of the user incorrectly specifying the search word as 'kava':
+The fuzzy query forgives users' spelling mistakes. The fuzzy query is based on the
+Levenshtein edit distance algorithm. The following query returns Java related books in spite of the user incorrectly specifying the search word as 'kava':
 
 ```
 GET books/_search
@@ -1128,7 +1128,18 @@ You should get hits:
 }
 ```
 # Term level queries
-## term queries
+## Term queries
+
+When we index the document for the first time, as we did not create the index upfront, Elasticsearch will deduce the schema by analysing the values of the fields. The edition field, for example, is represented as a numeric field (non-text field), hence is derived as a long data type by the engine. Going by the similar logic, the amazon_rating field is deduced as a float data type due to the field having decimal values. Finally, the release_date is deduced as a date data type because the value is represented in ISO8601 date format (yyyy-MM-dd), inferring it as a date field. All these three fields are categorised as non-text fields, meaning that the values are not tokenized
+(split into tokens) and normalized (adding synonyms, root words etc) but stored as they are.
+
+The set of queries that are performed on structured text are called term-level queries. They produce a binary output: fetch the result if the query matches with the criteria. They will not consider how well the documents match (relevant) instead they concentrate on whether the query has a match or not. As relevancy is not considered, the term level queries do not produce a relevancy score.
+
+
+
+
+
+##Start from here
 A `term` query is used to fetch exact matches for a value provided in the search criteria. 
 
 Fetching third edition books
